@@ -1,13 +1,25 @@
-{% extends "base.html" %}
-
+{% extends 'base.html' %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="fw-bold">Welcome</h1>
-
-    <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">
-        Logout
-    </a>
-</div>
-
-<p class="lead">You are now logged in.</p>
+<a href="{{ url_for('auth.logout')}}" class="btn btn-danger">logout
+</a>
+<h2>Employee List</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>ID</th><th>FullName</th><th>Membership</th><th>Dailyrate</th><th>Net_pay</th></tr>
+    </thead>
+    <tbody>
+        {% for employee in employee%}
+        <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.Membership }}</td>
+            <td>{{ employee.Dailyrate }}</td>
+            <td>{{ employee.Net_pay }}</td>
+            <td>
+                <p>Only the admin can edit, delete and add data</p>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}

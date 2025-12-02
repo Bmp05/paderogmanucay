@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add New Employee</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Name</label>
+        <input type="text" name="Name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Membership</label>
+        <input type="membership" name="Membership" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Dailyrate</label>
+        <input type="text" name="Dailyrate" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Net_pay</label>
+        <input type="text" name="Net_pay" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
+{% endblock %}
